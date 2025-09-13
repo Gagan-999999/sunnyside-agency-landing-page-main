@@ -1,0 +1,613 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap");
+
+:root {
+  /* ### Primary */
+  --Red-400: hsl(7, 99%, 70%);
+  --Yellow-500: hsl(51, 100%, 49%);
+
+  /*  (graphic design text) */
+  --Green-800: hsl(167, 40%, 24%);
+
+  /* (photography text) */
+  --Blue-800: hsl(198, 62%, 26%);
+
+  /* (footer) */
+  --Green-500: hsl(167, 34%, 41%);
+
+  /* ### Neutral */
+  --Grey-950: hsl(212, 27%, 19%);
+  --Grey-600: hsl(213, 9%, 39%);
+  --Grey-550: hsl(232, 10%, 55%);
+  --Grey-400: hsl(210, 4%, 67%);
+  --White: hsl(0, 100%, 100%);
+  --White-opace: hsla(0, 100%, 100%, 0.5);
+
+  /* font and weights */
+  --font-Barlow: "Barlow", sans-serif;
+  --font-Fraunces: "Fraunces", sans-serif;
+  --font-600: 600;
+  --font-700: 700;
+  --font-900: 900;
+
+  --desktop-nav-button-hover: #9adbf7;
+}
+
+/* CSS RESET */
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Remove default margins */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+* {
+  margin: 0;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* Smooth scroll */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+/* font-family and weights */
+.font-Barlow {
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+}
+.font-Fraunces {
+  font-family: var(--font-Fraunces);
+}
+.font-700 {
+  font-weight: var(--font-700);
+}
+.font-900 {
+  font-weight: var(--font-900);
+}
+body {
+  font-size: clamp(1.7rem, 4.8vw, 1.8rem);
+}
+.header {
+  position: relative;
+}
+.header_image,
+.inside-text-image_1,
+.inside-text-image_2 {
+  object-fit: cover;
+  width: 100%;
+}
+.inside-text-image_1,
+.inside-text-image_2 {
+  max-height: 90vh;
+}
+.header_image {
+  height: 100vh;
+}
+.header-content {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  padding: clamp(1.5rem, 4vw, 2rem);
+}
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.hamburger-button {
+  background-color: transparent;
+  border: 0;
+  width: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0;
+}
+
+.hamburger-button span {
+  display: block;
+  width: 100%;
+  height: 0.2rem;
+  background-color: var(--White);
+  border-radius: 99px;
+  transition: all 200ms linear;
+}
+.hamburger-button.open .hamburger-top {
+  transform: translateY(0.7rem) rotate(45deg);
+}
+.hamburger-button.open .hamburger-middle {
+  opacity: 0;
+}
+.hamburger-button.open .hamburger-end {
+  transform: translateY(-0.7rem) rotate(-45deg);
+}
+.mobile-nav,
+.desktop-nav-list {
+  list-style-type: none;
+  padding-inline-start: 0;
+  display: flex;
+  align-items: center;
+}
+.mobile-nav {
+  position: absolute;
+  width: 100%;
+  background-color: var(--White);
+  padding-block-start: 6rem;
+  padding-block-end: 4rem;
+  top: 5rem;
+  flex-direction: column;
+  gap: 3rem;
+  clip-path: polygon(0 7%, 0 100%, 100% 100%, 100% 0, 93% 7%);
+}
+
+.mobile-nav_item,
+.desktop-nav-list_item {
+  text-decoration: none;
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Grey-550);
+  transition: all 500ms ease;
+}
+.mobile-nav_item:hover {
+  color: var(--Grey-950);
+}
+.desktop-nav-list_item:hover {
+  color: var(--Yellow-500);
+}
+.mobile-nav_item.contact,
+.desktop-nav-list_item.item-4 {
+  font-family: var(--font-Fraunces);
+  font-weight: var(--font-700);
+  text-transform: uppercase;
+  padding-block: 1.8rem;
+  padding-inline: 2.5rem;
+  background-color: var(--Yellow-500);
+  border-radius: 999px;
+  transition: all 300ms ease;
+  font-size: 0.8em;
+  color: var(--Grey-950);
+}
+.mobile-nav_item.contact:hover {
+  background-color: hsl(from var(--Yellow-500) h s calc(l + 20));
+}
+/* Desktop nav */
+.desktop-nav-list {
+  justify-content: space-between;
+  width: clamp(35rem, 58.33vw, 50rem);
+}
+.desktop-nav-list_item {
+  color: var(--White);
+}
+.desktop-nav-list_item.item-4 {
+  background-color: var(--White);
+  color: var(--Grey-950);
+}
+.desktop-nav-list_item.item-4:hover {
+  background-color: var(--desktop-nav-button-hover);
+  color: var(--White);
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block-start: clamp(8rem, 29.33vw, 14rem);
+  gap: clamp(4rem, 13vw, 5rem);
+}
+.heading h1 {
+  text-transform: uppercase;
+  color: var(--White);
+  text-align: center;
+  letter-spacing: 0.5rem;
+  font-size: 2.2em;
+}
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.description {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(2rem, 6.4vw, 2.4rem);
+  padding-block: clamp(6.6vw, 18.66vw, 7rem);
+  gap: clamp(2.6rem, 8vw, 3rem);
+  max-width: 58rem;
+  margin: auto;
+}
+.description h2,
+a {
+  font-family: var(--font-Fraunces);
+  font-weight: var(--font-900);
+  color: var(--Grey-950);
+}
+.description h2 {
+  font-size: 1.7em;
+}
+.description a {
+  position: relative;
+  text-decoration: none;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  font-size: 0.8em;
+  padding-inline: 0.7rem;
+  color: var(--Grey-600);
+}
+.description a:hover {
+  color: var(--Grey-950);
+}
+.description .learn-more-1::after,
+.learn-more-2::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 0.7rem;
+  border-radius: 999px;
+  bottom: 0;
+  left: 0;
+  z-index: -999;
+  transition: all 500ms ease;
+}
+.description .learn-more-1::after {
+  background-color: hsl(from var(--Yellow-500) h s calc(l + 33));
+}
+.description .learn-more-2::after {
+  background-color: hsl(from var(--Red-400) h s calc(l + 20));
+}
+.more:hover .learn-more-1::after {
+  background-color: var(--Yellow-500);
+}
+.more-2:hover .learn-more-2::after {
+  background-color: var(--Red-400);
+}
+.description p {
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Grey-600);
+}
+.inside-text-image {
+  position: relative;
+}
+.inside-text-image div {
+  position: absolute;
+  bottom: clamp(5.5rem, 16vw, 7rem);
+  text-align: center;
+  padding-inline: 1.2rem;
+  max-width: 40rem;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+.inside-text-image div h2 {
+  font-family: var(--font-Fraunces);
+  color: var(--Green-800);
+  font-weight: var(--font-900);
+  padding-block-end: 2.7rem;
+  font-size: 1.6em;
+}
+.inside-text-image div p {
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Green-800);
+  font-size: 0.9em;
+}
+.client-section {
+  padding-block: clamp(6.1rem, 17.33vw, 6.7rem);
+  padding-inline: clamp(2.1rem, 6.66vw, 2.5rem);
+}
+.client-section h2 {
+  text-transform: uppercase;
+  font-family: var(--font-Fraunces);
+  font-weight: var(--font-700);
+  color: var(--Grey-400);
+  font-size: 0.88em;
+  text-align: center;
+  letter-spacing: 0.4rem;
+}
+.client-grid-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6rem;
+  padding-block-start: 7rem;
+  padding-block-end: 2rem;
+  margin-inline: auto;
+  place-items: center;
+  max-width: 120rem;
+}
+.client-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
+  max-width: 39rem;
+}
+.client-image {
+  max-width: 7rem;
+  border-radius: 50%;
+}
+.client-details p {
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Grey-600);
+}
+.client-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.client-info span:first-child {
+  font-family: var(--font-Fraunces);
+  font-weight: var(--font-900);
+  color: var(--Grey-950);
+}
+.client-info span:last-child {
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Grey-400);
+  font-size: 0.8em;
+}
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+}
+.image-gallery img {
+  max-height: 50vh;
+  object-fit: cover;
+  width: 100%;
+}
+footer {
+  background-color: hsl(from var(--Green-500) h s calc(l + 25));
+  padding-block: 6.5rem;
+  padding-inline: 1rem;
+}
+.footer-web-logo {
+  display: block;
+}
+.footer-web-logo img {
+  margin-inline: auto;
+}
+.footer-tag,
+.footer-icon {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline: auto;
+}
+.footer-tag {
+  max-width: 30rem;
+  padding-block: 4rem;
+}
+.footer-tag li a {
+  text-decoration: none;
+  font-family: var(--font-Barlow);
+  font-weight: var(--font-600);
+  color: var(--Green-500);
+  transition: all 500ms ease;
+}
+.footer-icon {
+  max-width: 15rem;
+  padding-block-start: 4rem;
+  font-size: 1.2em;
+  color: var(--Green-800);
+}
+.footer-icon i {
+  transition: all 500ms ease;
+}
+.footer-tag li a:hover,
+.footer-icon li i:hover {
+  color: var(--White);
+}
+.hidden {
+  display: none;
+}
+
+/* at 600vw */
+@media screen and (min-width: 37.5em) {
+  body {
+    font-size: clamp(1.9rem, 3.16vw, 2rem);
+  }
+  .header-content {
+    padding-inline: clamp(2.3rem, 3.83vw, 4rem);
+    padding-block-start: clamp(3.3rem, 5.5vw, 3.8rem);
+  }
+  .website-logo {
+    width: clamp(15rem, 25vw, 18rem);
+  }
+  .heading {
+    gap: 12rem;
+  }
+  .heading h1 {
+    font-size: 2.5em;
+    gap: clamp(5rem, 13vw, 10rem);
+  }
+  .description {
+    gap: 4rem;
+  }
+  .description h2 {
+    font-size: 1.9em;
+  }
+  .footer-icon {
+    max-width: 18rem;
+  }
+}
+
+/* at 500vw */
+@media screen and (min-width: 31.25em) {
+  .inside-text-image div {
+    top: 60%;
+    bottom: unset;
+  }
+}
+
+/* at 720vw */
+@media screen and (min-width: 45em) {
+  .hamburger-button,
+  .mobile-nav {
+    display: none;
+  }
+  .desktop-nav.hidden {
+    display: block;
+  }
+  .description {
+    text-align: left;
+    align-items: start;
+    padding-inline: 4rem;
+  }
+  .description h2 {
+    font-size: 1.9em;
+  }
+  .client-section h2 {
+    font-size: 1em;
+  }
+  .main-content {
+    grid-template-columns: repeat(2, 1fr);
+    overflow: hidden;
+  }
+  .main-content_image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .transform-your-brand {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+  .image-gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* at 1048vw */
+@media screen and (min-width: 65.5em) {
+  .heading h1 {
+    letter-spacing: 1rem;
+    font-size: 3em;
+  }
+  .description {
+    gap: 4rem;
+  }
+  .description h2 {
+    font-size: 2.22em;
+  }
+  .client-section {
+    padding-block: clamp(13rem, 13vw, 15rem);
+  }
+  .client-section h2 {
+    font-size: 1.1em;
+  }
+  .client-grid-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .client-details {
+    gap: clamp(5rem, 4.77vw, 6rem);
+  }
+  .inside-text-image div {
+    top: 65%;
+  }
+}
